@@ -10,6 +10,8 @@ export async function signUp(formData: {
 }) {
   const supabase = await createClient();
 
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://careops-omega.vercel.app";
+
   const { error } = await supabase.auth.signUp({
     email: formData.email,
     password: formData.password,
@@ -17,6 +19,7 @@ export async function signUp(formData: {
       data: {
         full_name: formData.fullName,
       },
+      emailRedirectTo: `${appUrl}/auth/callback?next=/onboarding`,
     },
   });
 
@@ -87,8 +90,10 @@ export async function signIn(formData: {
 export async function resetPassword(email: string) {
   const supabase = await createClient();
 
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://careops-omega.vercel.app";
+
   const { error } = await supabase.auth.resetPasswordForEmail(email, {
-    redirectTo: `${process.env.NEXT_PUBLIC_APP_URL || "http://localhost:3001"}/auth/callback?next=/reset-password`,
+    redirectTo: `${appUrl}/auth/callback?next=/reset-password`,
   });
 
   if (error) {
