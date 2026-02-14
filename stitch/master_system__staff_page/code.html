@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Executive Dark Mode Staff Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script>
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            colors: {
+              primary: "#00D1C1",
+              "primary-dark": "#00b0a2",
+              "pure-black": "#000000",
+              "sidebar-bg": "#050505",
+              "glass-surface": "#0C0C0C",
+              "row-bg": "#111111",
+              "text-primary": "#F5F7FA",
+              "text-secondary": "rgba(245,247,250,0.70)",
+              "border-glass": "rgba(255, 255, 255, 0.06)",
+              "glass-hover": "rgba(255, 255, 255, 0.03)",
+            },
+            fontFamily: {
+              sans: ["Inter", "sans-serif"],
+            },
+            borderRadius: {
+              DEFAULT: "0.5rem",
+              'xl': '0.75rem',
+              '2xl': '1rem',
+            },
+          },
+        },
+      };
+    </script>
+<style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0C0C0C; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #444; 
+        }
+        .glass-panel {
+            background: #0C0C0C;
+            border: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .table-row-base {
+            background-color: #111111;
+        }
+        .table-row-hover:hover {
+            background-color: rgba(255, 255, 255, 0.03);
+        }.material-icons-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+    </style>
+</head>
+<body class="bg-pure-black text-text-primary h-screen overflow-hidden flex selection:bg-primary selection:text-black">
+<aside class="w-64 flex flex-col h-full bg-sidebar-bg border-r border-border-glass z-20 shrink-0">
+<div class="h-20 flex items-center px-6 border-b border-border-glass">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-teal-800 flex items-center justify-center text-white font-bold text-lg">
+                    V
+                </div>
+<span class="text-lg font-semibold tracking-tight text-text-primary">VitalFlow Clinic</span>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-white/5 hover:text-text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-medium text-sm">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-white/5 hover:text-text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">people</span>
+<span class="font-medium text-sm">Patients</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-white/5 hover:text-text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">calendar_today</span>
+<span class="font-medium text-sm">Appointments</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-white/5 hover:text-text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">description</span>
+<span class="font-medium text-sm">Records</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-white/5 hover:text-text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">analytics</span>
+<span class="font-medium text-sm">Analytics</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-white/5 text-primary font-medium transition-all group border-l-4 border-primary" href="#">
+<span class="material-symbols-outlined text-[20px]">badge</span>
+<span class="font-medium text-sm">Staff</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-white/5 hover:text-text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">settings</span>
+<span class="font-medium text-sm">Settings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-text-secondary hover:bg-white/5 hover:text-text-primary transition-all group" href="#">
+<span class="material-symbols-outlined text-[20px] group-hover:text-primary transition-colors">help_outline</span>
+<span class="font-medium text-sm">Help</span>
+</a>
+</nav>
+<div class="p-4 mt-auto">
+<div class="rounded-2xl bg-white/5 p-4 border border-border-glass">
+<h4 class="text-text-primary font-semibold text-sm mb-1">Upgrade Plan</h4>
+<p class="text-text-secondary text-xs mb-3">Get access to premium features.</p>
+<button class="w-full py-2 bg-gradient-to-r from-primary to-teal-700 hover:from-teal-600 hover:to-primary text-black font-semibold text-sm rounded-lg transition-all shadow-lg shadow-primary/10">
+                    Upgrade Plan
+                </button>
+</div>
+</div>
+</aside>
+<main class="flex-1 flex flex-col h-full relative overflow-hidden bg-pure-black">
+<div class="absolute top-[-10%] right-[-5%] w-[500px] h-[500px] bg-primary/5 rounded-full blur-[120px] pointer-events-none"></div>
+<div class="absolute bottom-[-10%] left-[-5%] w-[400px] h-[400px] bg-blue-900/10 rounded-full blur-[100px] pointer-events-none"></div>
+<header class="h-20 border-b border-border-glass flex items-center justify-between px-8 z-10 bg-sidebar-bg">
+<div>
+<h1 class="text-2xl font-bold text-text-primary">Staff Management</h1>
+<p class="text-sm text-text-secondary">Manage your clinical team and permissions</p>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block">
+<span class="absolute left-3 top-1/2 -translate-y-1/2 text-text-secondary material-symbols-outlined text-[20px]">search</span>
+<input class="pl-10 pr-4 py-2 w-64 bg-glass-surface border border-border-glass focus:border-primary rounded-lg text-sm text-text-primary placeholder-text-secondary/50 focus:outline-none focus:ring-0 transition-all" placeholder="Search staff..." type="text"/>
+</div>
+<button class="text-text-secondary hover:text-text-primary transition-colors relative">
+<span class="material-symbols-outlined">notifications</span>
+<span class="absolute top-0 right-0 w-2 h-2 bg-red-500 rounded-full border-2 border-sidebar-bg"></span>
+</button>
+<div class="flex items-center gap-3 pl-6 border-l border-border-glass">
+<img alt="Dr. Anya Sharma" class="w-10 h-10 rounded-full border border-border-glass object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAzJb0rmgI0fbIb11ETH61X55zW9ElBd8LGnho9AaHyLxO6iM7Fp3fLOdAthp4yuEjvt-Z6626Nz81OXNY8pfLpfkTkogCwLBJzCbRQjgY1sV1cWCK0N4S76vH7_MqliHM-9_iDfWOvtrkra0hGwUq7G3A7EMlr314uz1Ub-PpHGBnbiglH_gELB5fnam3I7WtllsHlfxZ6axfniVkp9Em07jR1wLYJqaG36Ycnbt4axwXpQoYKgBIhKKsvgu8-5bj6gJZISM4fb7EF"/>
+<div class="hidden lg:block">
+<p class="text-sm font-semibold text-text-primary">Dr. Anya Sharma</p>
+<p class="text-xs text-text-secondary">Clinic Director</p>
+</div>
+</div>
+</div>
+</header>
+<div class="flex-1 overflow-y-auto p-8 z-10">
+<div class="flex justify-between items-center mb-6">
+<div class="flex gap-2">
+<button class="px-4 py-2 bg-glass-surface hover:bg-white/5 text-text-secondary hover:text-text-primary rounded-lg text-sm font-medium transition-colors border border-border-glass flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">filter_list</span>
+                        Filter
+                    </button>
+<button class="px-4 py-2 bg-glass-surface hover:bg-white/5 text-text-secondary hover:text-text-primary rounded-lg text-sm font-medium transition-colors border border-border-glass flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">download</span>
+                        Export
+                    </button>
+</div>
+<button class="px-5 py-2.5 bg-primary hover:bg-primary-dark text-black font-semibold rounded-lg text-sm transition-all shadow-lg shadow-primary/10 flex items-center gap-2">
+<span class="material-symbols-outlined text-[18px]">add</span>
+                    Add New Member
+                </button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-6 mb-8">
+<div class="glass-panel p-5 rounded-xl">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-blue-500/10 rounded-lg">
+<span class="material-symbols-outlined text-blue-500">group</span>
+</div>
+<span class="text-xs font-medium text-green-500 bg-green-500/10 px-2 py-1 rounded">+2 this week</span>
+</div>
+<div class="text-2xl font-bold text-text-primary mb-1">24</div>
+<p class="text-xs text-text-secondary">Total Staff Members</p>
+</div>
+<div class="glass-panel p-5 rounded-xl">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-green-500/10 rounded-lg">
+<span class="material-symbols-outlined text-green-500">check_circle</span>
+</div>
+</div>
+<div class="text-2xl font-bold text-text-primary mb-1">18</div>
+<p class="text-xs text-text-secondary">Active Now</p>
+</div>
+<div class="glass-panel p-5 rounded-xl">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-purple-500/10 rounded-lg">
+<span class="material-symbols-outlined text-purple-500">medical_services</span>
+</div>
+</div>
+<div class="text-2xl font-bold text-text-primary mb-1">8</div>
+<p class="text-xs text-text-secondary">Doctors</p>
+</div>
+<div class="glass-panel p-5 rounded-xl">
+<div class="flex items-start justify-between mb-4">
+<div class="p-2 bg-orange-500/10 rounded-lg">
+<span class="material-symbols-outlined text-orange-500">support_agent</span>
+</div>
+</div>
+<div class="text-2xl font-bold text-text-primary mb-1">6</div>
+<p class="text-xs text-text-secondary">Support Staff</p>
+</div>
+</div>
+<div class="glass-panel rounded-2xl overflow-hidden flex flex-col">
+<div class="px-6 py-5 border-b border-border-glass flex items-center justify-between">
+<h3 class="text-lg font-semibold text-text-primary">Staff Directory</h3>
+<div class="flex gap-2">
+<div class="relative">
+<input class="pl-9 pr-4 py-1.5 w-64 bg-black/40 border border-border-glass rounded-lg text-sm text-text-primary focus:border-primary focus:outline-none transition-all placeholder-text-secondary/50" placeholder="Search by name or role" type="text"/>
+<span class="absolute left-2.5 top-1/2 -translate-y-1/2 text-text-secondary material-symbols-outlined text-[16px]">search</span>
+</div>
+</div>
+</div>
+<div class="overflow-x-auto">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-border-glass bg-white/5 text-xs uppercase tracking-wider text-text-secondary">
+<th class="px-6 py-4 font-medium">Name</th>
+<th class="px-6 py-4 font-medium">Role</th>
+<th class="px-6 py-4 font-medium">Department</th>
+<th class="px-6 py-4 font-medium">Schedule</th>
+<th class="px-6 py-4 font-medium">Status</th>
+<th class="px-6 py-4 font-medium text-right">Actions</th>
+</tr>
+</thead>
+<tbody class="text-sm">
+<tr class="border-b border-border-glass table-row-base table-row-hover transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Dr. Anya Sharma" class="w-9 h-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC3vRIQcpoil_47QLPEHVBWKwF1bH50x8BA1m57RLmJ3fB6KrMb0IhKnYXYXbCC-dwZfMVQYWlvOAcOym71fFHc5gVJbjXvSjyJb2TBCpBAXu_X55QAMwyWq4RfLxb7uhVkTmxsfBso6NEQ9Png_j44-H-gSAXo0zWZiaoMKnJAomrRr4YYWfNHNbO4vK2XtjFFpHYHNVEjiQg81W_wX5n0VqcdfX2UaGilAfxFwBcru0kbawYIrzcnXUJtPLdZG7U_-cml3NutY932"/>
+<div>
+<div class="font-medium text-text-primary">Dr. Anya Sharma</div>
+<div class="text-xs text-text-secondary">anya.sharma@vitalflow.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Medical Director</td>
+<td class="px-6 py-4 text-text-secondary">General Practice</td>
+<td class="px-6 py-4 text-text-secondary">Mon-Fri</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded text-xs font-medium transition-colors border border-primary/20">
+                                        Manage
+                                    </button>
+</td>
+</tr>
+<tr class="border-b border-border-glass table-row-base table-row-hover transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-blue-900/30 flex items-center justify-center text-blue-400 font-bold text-xs border border-blue-500/20">JL</div>
+<div>
+<div class="font-medium text-text-primary">Dr. James Lee</div>
+<div class="text-xs text-text-secondary">james.lee@vitalflow.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Senior Doctor</td>
+<td class="px-6 py-4 text-text-secondary">Cardiology</td>
+<td class="px-6 py-4 text-text-secondary">Tue, Thu, Sat</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-500/10 text-yellow-400 border border-yellow-500/20">
+                                        On Break
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded text-xs font-medium transition-colors border border-primary/20">
+                                        Manage
+                                    </button>
+</td>
+</tr>
+<tr class="border-b border-border-glass table-row-base table-row-hover transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Sarah Chen" class="w-9 h-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAy8poCVJ5ZPWvFo-XiZ6RCElKZLWlrMg7kTwuiKA4cY1Quf5YzyckyDLbmflmmghiQpzZ8RYwvxAnwcb-xqB1TYRhKZj8qO1PEpLCRZj80LEJZSIQ2YWK_L11cVb66JtIjfMEKY6tFy3scjegUYspO40__J0v5kXthbjYtrxpB63XWDCHkjt2SQGh0ltMHW4y4FFZa_NPOZrWiTdw028qI08TmAzxvW-ENjV_MWkgfXtI8U5kFukN91_ZKFUhuRzgvz4eqbgIyWtud"/>
+<div>
+<div class="font-medium text-text-primary">Sarah Chen</div>
+<div class="text-xs text-text-secondary">sarah.c@vitalflow.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Nurse Practitioner</td>
+<td class="px-6 py-4 text-text-secondary">Pediatrics</td>
+<td class="px-6 py-4 text-text-secondary">Mon-Thu</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded text-xs font-medium transition-colors border border-primary/20">
+                                        Manage
+                                    </button>
+</td>
+</tr>
+<tr class="border-b border-border-glass table-row-base table-row-hover transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="Michael Ross" class="w-9 h-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCx3K0OywUf-Y2CrzczELvaV_ODfgxuFRjP_RU0LBE1YB_SPOgI127tAgnvIplqZY6umdqPFTvBazFQnBNzr6zudYhy1XhJcz6BmkLOppRKsuXE4gk4kENChXFPx5mxlLkKS2RU8TibmKFu2eVBH62EObqN0-ewwF2iS3uuKuh5heFLZgke0VLy3J0sHIdv2uRLbCyqixCcNa-GERzhBFEGMJqHrmS0A7ZQg9WETdY3tRWxOhTAbc4MzHnb0EkJQGiaOA0zUPYMqsDX"/>
+<div>
+<div class="font-medium text-text-primary">Michael Ross</div>
+<div class="text-xs text-text-secondary">m.ross@vitalflow.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Physiotherapist</td>
+<td class="px-6 py-4 text-text-secondary">Rehabilitation</td>
+<td class="px-6 py-4 text-text-secondary">Wed-Fri</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-500/10 text-gray-400 border border-gray-500/20">
+                                        Offline
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded text-xs font-medium transition-colors border border-primary/20">
+                                        Manage
+                                    </button>
+</td>
+</tr>
+<tr class="border-b border-border-glass table-row-base table-row-hover transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<div class="w-9 h-9 rounded-full bg-purple-900/30 flex items-center justify-center text-purple-400 font-bold text-xs border border-purple-500/20">EP</div>
+<div>
+<div class="font-medium text-text-primary">Elena Patel</div>
+<div class="text-xs text-text-secondary">elena.patel@vitalflow.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Admin Assistant</td>
+<td class="px-6 py-4 text-text-secondary">Front Desk</td>
+<td class="px-6 py-4 text-text-secondary">Mon-Fri</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-green-500/10 text-green-400 border border-green-500/20">
+                                        Active
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded text-xs font-medium transition-colors border border-primary/20">
+                                        Manage
+                                    </button>
+</td>
+</tr>
+<tr class="border-b border-transparent table-row-base table-row-hover transition-colors">
+<td class="px-6 py-4">
+<div class="flex items-center gap-3">
+<img alt="David Kim" class="w-9 h-9 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBbYCnxW7HOcUaHnipxPGYtqvh101iH5iIK-hCu6L2h5YSwAxWf4uGw_pPmg08l6DG6MvVDfanrXzqc41tRg1qzowmKNNCzWtxCWHNFyQOPCBuPBxz1oqaRtKxRyCTvRZOwbvMuoHLrB1Rw8PH8FyRTD3VNCc83vT9E78iCvzNqL_FSHLYe3gpV3HM8MMouwIez4ckRqIkFB6EQAFs5zKkrpaGVvNSeL4QEjAJ7v-QAoc77mctkVHFhRbBlWbJxInZHhO5DEhCab9PF"/>
+<div>
+<div class="font-medium text-text-primary">Dr. David Kim</div>
+<div class="text-xs text-text-secondary">d.kim@vitalflow.com</div>
+</div>
+</div>
+</td>
+<td class="px-6 py-4 text-text-secondary">Surgeon</td>
+<td class="px-6 py-4 text-text-secondary">Orthopedics</td>
+<td class="px-6 py-4 text-text-secondary">On Call</td>
+<td class="px-6 py-4">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-red-500/10 text-red-400 border border-red-500/20">
+                                        Busy
+                                    </span>
+</td>
+<td class="px-6 py-4 text-right">
+<button class="px-3 py-1.5 bg-primary/10 hover:bg-primary/20 text-primary rounded text-xs font-medium transition-colors border border-primary/20">
+                                        Manage
+                                    </button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="px-6 py-4 border-t border-border-glass flex items-center justify-between bg-glass-surface">
+<p class="text-xs text-text-secondary">Showing 1 to 6 of 24 entries</p>
+<div class="flex gap-2">
+<button class="px-3 py-1 bg-white/5 hover:bg-white/10 rounded-md text-text-secondary text-xs transition-colors disabled:opacity-50 border border-border-glass" disabled="">Previous</button>
+<button class="px-3 py-1 bg-primary text-black rounded-md text-xs font-medium">1</button>
+<button class="px-3 py-1 bg-white/5 hover:bg-white/10 rounded-md text-text-secondary text-xs transition-colors border border-border-glass">2</button>
+<button class="px-3 py-1 bg-white/5 hover:bg-white/10 rounded-md text-text-secondary text-xs transition-colors border border-border-glass">3</button>
+<button class="px-3 py-1 bg-white/5 hover:bg-white/10 rounded-md text-text-secondary text-xs transition-colors border border-border-glass">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<script>
+    // Ensure dark mode is forced since this is a specific dark theme request
+    document.documentElement.classList.add('dark');
+</script>
+
+</body></html>

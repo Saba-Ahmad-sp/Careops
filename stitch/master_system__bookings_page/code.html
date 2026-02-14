@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Master System: Bookings Page</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet"/>
+<script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        primary: "#00D1C1", // Teal accent color from prompt
+                        "primary-dark": "#00B8A9",
+                        "background-light": "#F3F4F6",
+                        "background-dark": "#050505", // Very dark background for Pure Black theme
+                        "surface-dark": "#121212", // Slightly lighter for cards
+                        "surface-light": "#FFFFFF",
+                        "glass-dark": "rgba(255, 255, 255, 0.03)",
+                        "glass-border": "rgba(255, 255, 255, 0.08)",
+                        "text-secondary": "#9CA3AF",
+                    },
+                    fontFamily: {
+                        display: ["Inter", "sans-serif"],
+                        sans: ["Inter", "sans-serif"],
+                    },
+                    borderRadius: {
+                        DEFAULT: "0.5rem",
+                        'xl': '1rem', // 16px as requested
+                        '2xl': '1.5rem',
+                    },
+                    boxShadow: {
+                        'glass': '0 4px 30px rgba(0, 0, 0, 0.1)',
+                        'glow': '0 0 20px rgba(0, 209, 193, 0.15)',
+                    }
+                },
+            },
+        };
+    </script>
+<style>::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #050505; 
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #333; 
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #555; 
+        }
+        .glass-panel {
+            background: rgba(18, 18, 18, 0.6);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .glass-button {
+             background: linear-gradient(145deg, rgba(255,255,255,0.05) 0%, rgba(255,255,255,0.01) 100%);
+             border: 1px solid rgba(255,255,255,0.05);
+        }
+        .glass-button:hover {
+             background: linear-gradient(145deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.02) 100%);
+             border-color: rgba(255,255,255,0.1);
+        }
+        .glow-text {
+            text-shadow: 0 0 20px rgba(0, 209, 193, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-background-light dark:bg-background-dark text-gray-900 dark:text-gray-100 font-sans antialiased min-h-screen flex transition-colors duration-200">
+<aside class="w-64 fixed h-full z-20 hidden lg:flex flex-col border-r border-gray-200 dark:border-glass-border bg-surface-light dark:bg-[#080808]">
+<div class="h-20 flex items-center px-6 border-b border-gray-100 dark:border-glass-border">
+<div class="flex items-center gap-3">
+<div class="w-8 h-8 rounded bg-gradient-to-br from-primary to-blue-500 flex items-center justify-center text-white font-bold">
+<span class="material-icons text-sm">medical_services</span>
+</div>
+<span class="font-bold text-lg tracking-tight">Saba's Clinic</span>
+</div>
+</div>
+<nav class="flex-1 overflow-y-auto py-6 px-3 space-y-1">
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-glass-dark transition-colors group" href="#">
+<span class="material-icons text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">dashboard</span>
+<span class="font-medium">Dashboard</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-glass-dark transition-colors group" href="#">
+<span class="material-icons text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">inbox</span>
+<span class="font-medium">Inbox</span>
+<span class="ml-auto bg-primary/20 text-primary text-xs px-2 py-0.5 rounded-full">3</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-glass-dark transition-colors group" href="#">
+<span class="material-icons text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">people</span>
+<span class="font-medium">Contacts</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg bg-gray-100 dark:bg-glass-dark border border-gray-200 dark:border-glass-border shadow-sm text-primary dark:text-white transition-all" href="#">
+<span class="material-icons text-primary">calendar_today</span>
+<span class="font-medium">Bookings</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-glass-dark transition-colors group" href="#">
+<span class="material-icons text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">description</span>
+<span class="font-medium">Forms</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-glass-dark transition-colors group" href="#">
+<span class="material-icons text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">inventory_2</span>
+<span class="font-medium">Inventory</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-glass-dark transition-colors group" href="#">
+<span class="material-icons text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">badge</span>
+<span class="font-medium">Staff</span>
+</a>
+<a class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-600 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-glass-dark transition-colors group" href="#">
+<span class="material-icons text-gray-400 dark:text-gray-500 group-hover:text-primary transition-colors">settings</span>
+<span class="font-medium">Settings</span>
+</a>
+</nav>
+<div class="p-4 border-t border-gray-100 dark:border-glass-border">
+<div class="glass-button rounded-xl p-4 mb-4">
+<div class="flex items-center gap-2 mb-2">
+<span class="material-icons text-primary text-sm">stars</span>
+<span class="text-xs font-semibold uppercase tracking-wider text-gray-400">Pro Plan</span>
+</div>
+<button class="w-full bg-primary hover:bg-primary-dark text-white text-sm font-medium py-2 rounded-lg transition-colors shadow-glow">
+                     Upgrade Plan
+                 </button>
+</div>
+<div class="flex items-center gap-3 px-2">
+<div class="w-8 h-8 rounded-full bg-gray-800 flex items-center justify-center text-xs font-bold border border-gray-700">
+                    N
+                </div>
+<div class="flex flex-col">
+<span class="text-sm font-medium">CareOps</span>
+<span class="text-xs text-gray-500 cursor-pointer hover:text-white transition-colors">Sign Out</span>
+</div>
+</div>
+</div>
+</aside>
+<main class="flex-1 lg:ml-64 min-h-screen relative flex flex-col">
+<header class="h-20 flex items-center justify-between px-8 border-b border-gray-200 dark:border-glass-border bg-surface-light/80 dark:bg-[#050505]/80 backdrop-blur-md sticky top-0 z-10">
+<div>
+<h1 class="text-xl font-bold dark:text-white">Bookings</h1>
+</div>
+<div class="flex items-center gap-6">
+<div class="relative hidden md:block group">
+<span class="material-icons absolute left-3 top-2.5 text-gray-400 group-focus-within:text-primary transition-colors">search</span>
+<input class="pl-10 pr-4 py-2 bg-gray-100 dark:bg-glass-dark border border-transparent dark:border-glass-border rounded-lg text-sm w-64 focus:bg-white dark:focus:bg-[#121212] focus:border-primary focus:ring-1 focus:ring-primary outline-none transition-all text-gray-700 dark:text-gray-200 placeholder-gray-500" placeholder="Search bookings..." type="text"/>
+</div>
+<div class="flex items-center gap-3 text-gray-500 dark:text-gray-400">
+<button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-glass-dark transition-colors relative">
+<span class="material-icons">notifications</span>
+<span class="absolute top-2 right-2 w-2 h-2 bg-red-500 rounded-full border-2 border-surface-light dark:border-surface-dark"></span>
+</button>
+<button class="p-2 rounded-lg hover:bg-gray-100 dark:hover:bg-glass-dark transition-colors">
+<span class="material-icons">dark_mode</span>
+</button>
+<div class="h-8 w-[1px] bg-gray-200 dark:bg-glass-border mx-1"></div>
+<div class="flex items-center gap-3 cursor-pointer">
+<img alt="User Avatar" class="w-9 h-9 rounded-full border border-gray-200 dark:border-glass-border" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBmk80FQpNPukV2vF2TIwUw1TJe_qE6uTtZsDpUnc_6u0Z1ExH4dKhJzdEnV58S4jQfxMIR1meTOJmRZppxCIormNYsHJTBlJYIgoZXYTm1DJ4BnSV0Ez52KZ57kaotO0RUL0fdcvzf50-okP-w2KfP8dlmr86c2wOlJW5mdNRYIM4w1KZMwmoPBrf2XbaRkI30a36fICJcEV_6lmzR91m7fqLgIejYyWCN4FLa8te2aSFqM924lGDJbheFCcaIzdqR2R4e5ML816bh"/>
+<div class="hidden md:block">
+<p class="text-sm font-medium text-gray-900 dark:text-white">Dr. Saba</p>
+<p class="text-xs text-gray-500">Clinic Director</p>
+</div>
+</div>
+</div>
+</div>
+</header>
+<div class="p-8 space-y-8">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+<div>
+<h2 class="text-2xl font-bold text-gray-900 dark:text-white mb-1">Bookings</h2>
+<p class="text-gray-500 dark:text-gray-400">View and manage upcoming appointments and schedules</p>
+</div>
+<div class="flex gap-3">
+<button class="glass-button px-4 py-2 rounded-lg text-sm font-medium text-gray-700 dark:text-gray-300 flex items-center gap-2 hover:text-white">
+<span class="material-icons text-sm">filter_list</span>
+                        Filter
+                    </button>
+<button class="bg-primary hover:bg-primary-dark text-white px-4 py-2 rounded-lg text-sm font-medium flex items-center gap-2 shadow-glow transition-all">
+<span class="material-icons text-sm">add</span>
+                        New Booking
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-icons text-6xl text-primary">calendar_today</span>
+</div>
+<div class="flex items-center gap-4 mb-2">
+<div class="p-2 rounded-lg bg-blue-500/10 text-blue-400">
+<span class="material-icons">today</span>
+</div>
+<span class="text-gray-400 text-sm font-medium">Appointments Today</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-3xl font-bold text-white">12</span>
+<span class="text-emerald-400 text-sm font-medium mb-1">+2 new</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-icons text-6xl text-purple-500">pending_actions</span>
+</div>
+<div class="flex items-center gap-4 mb-2">
+<div class="p-2 rounded-lg bg-purple-500/10 text-purple-400">
+<span class="material-icons">hourglass_empty</span>
+</div>
+<span class="text-gray-400 text-sm font-medium">Pending Confirmation</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-3xl font-bold text-white">4</span>
+<span class="text-gray-500 text-sm font-medium mb-1">Needs action</span>
+</div>
+</div>
+<div class="glass-panel p-6 rounded-xl relative overflow-hidden group">
+<div class="absolute top-0 right-0 p-4 opacity-10 group-hover:opacity-20 transition-opacity">
+<span class="material-icons text-6xl text-emerald-500">check_circle</span>
+</div>
+<div class="flex items-center gap-4 mb-2">
+<div class="p-2 rounded-lg bg-emerald-500/10 text-emerald-400">
+<span class="material-icons">check_circle</span>
+</div>
+<span class="text-gray-400 text-sm font-medium">Completed (Week)</span>
+</div>
+<div class="flex items-end gap-3">
+<span class="text-3xl font-bold text-white">48</span>
+<span class="text-emerald-400 text-sm font-medium mb-1">+12% vs last week</span>
+</div>
+</div>
+</div>
+<div class="glass-panel rounded-xl overflow-hidden border border-gray-200 dark:border-glass-border shadow-glass">
+<div class="border-b border-gray-200 dark:border-glass-border px-6 pt-4">
+<div class="flex gap-6">
+<button class="pb-4 text-sm font-medium text-primary border-b-2 border-primary">
+                            All <span class="ml-1 text-xs bg-primary/10 px-2 py-0.5 rounded-full">1</span>
+</button>
+<button class="pb-4 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors">
+                            Today <span class="ml-1 text-xs bg-gray-200 dark:bg-gray-800 px-2 py-0.5 rounded-full">1</span>
+</button>
+<button class="pb-4 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors">
+                            Upcoming <span class="ml-1 text-xs bg-gray-200 dark:bg-gray-800 px-2 py-0.5 rounded-full">0</span>
+</button>
+<button class="pb-4 text-sm font-medium text-gray-500 dark:text-gray-400 hover:text-gray-700 dark:hover:text-gray-200 transition-colors ml-auto flex items-center gap-1">
+<span class="material-icons text-sm">calendar_view_week</span> View Calendar
+                        </button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-gray-200 dark:border-glass-border bg-gray-50/50 dark:bg-white/05 text-xs font-semibold uppercase tracking-wider text-gray-500 dark:text-gray-400">
+<div class="col-span-2">Date</div>
+<div class="col-span-2">Time</div>
+<div class="col-span-3">Contact</div>
+<div class="col-span-2">Service</div>
+<div class="col-span-2">Status</div>
+<div class="col-span-1 text-right">Actions</div>
+</div>
+<div class="divide-y divide-gray-200 dark:divide-glass-border">
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-gray-50 dark:hover:bg-white/05 transition-colors group">
+<div class="col-span-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Fri, Feb 13
+                        </div>
+<div class="col-span-2 text-sm text-gray-500 dark:text-gray-400">
+                            3:00 PM – 3:30 PM
+                        </div>
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-purple-100 dark:bg-purple-900/30 text-purple-600 dark:text-purple-400 flex items-center justify-center text-xs font-bold">
+                                SK
+                            </div>
+<div>
+<div class="text-sm font-medium text-gray-900 dark:text-white">Simab Kauser</div>
+<div class="text-xs text-gray-500">Returning patient</div>
+</div>
+</div>
+<div class="col-span-2 text-sm text-gray-500 dark:text-gray-400">
+                            Consultation
+                        </div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-emerald-100 text-emerald-800 dark:bg-primary/20 dark:text-primary border border-emerald-200 dark:border-primary/20">
+<span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-primary mr-1.5"></span>
+                                Completed
+                            </span>
+</div>
+<div class="col-span-1 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-icons">more_vert</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-gray-50 dark:hover:bg-white/05 transition-colors group">
+<div class="col-span-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Fri, Feb 13
+                        </div>
+<div class="col-span-2 text-sm text-gray-500 dark:text-gray-400">
+                            4:00 PM – 4:45 PM
+                        </div>
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 flex items-center justify-center text-xs font-bold">
+                                JD
+                            </div>
+<div>
+<div class="text-sm font-medium text-gray-900 dark:text-white">John Doe</div>
+<div class="text-xs text-gray-500">First time</div>
+</div>
+</div>
+<div class="col-span-2 text-sm text-gray-500 dark:text-gray-400">
+                            Dental Cleaning
+                        </div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-yellow-100 text-yellow-800 dark:bg-yellow-500/10 dark:text-yellow-400 border border-yellow-200 dark:border-yellow-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-yellow-500 mr-1.5"></span>
+                                In Progress
+                            </span>
+</div>
+<div class="col-span-1 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-icons">more_vert</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-gray-50 dark:hover:bg-white/05 transition-colors group">
+<div class="col-span-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Mon, Feb 16
+                        </div>
+<div class="col-span-2 text-sm text-gray-500 dark:text-gray-400">
+                            9:00 AM – 9:30 AM
+                        </div>
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-pink-100 dark:bg-pink-900/30 text-pink-600 dark:text-pink-400 flex items-center justify-center text-xs font-bold">
+                                AS
+                            </div>
+<div>
+<div class="text-sm font-medium text-gray-900 dark:text-white">Alice Smith</div>
+<div class="text-xs text-gray-500">Follow-up</div>
+</div>
+</div>
+<div class="col-span-2 text-sm text-gray-500 dark:text-gray-400">
+                            General Checkup
+                        </div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-blue-100 text-blue-800 dark:bg-blue-500/10 dark:text-blue-400 border border-blue-200 dark:border-blue-500/20">
+<span class="w-1.5 h-1.5 rounded-full bg-blue-500 mr-1.5"></span>
+                                Scheduled
+                            </span>
+</div>
+<div class="col-span-1 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-icons">more_vert</span>
+</button>
+</div>
+</div>
+<div class="grid grid-cols-12 gap-4 px-6 py-4 items-center hover:bg-gray-50 dark:hover:bg-white/05 transition-colors group">
+<div class="col-span-2 text-sm font-medium text-gray-900 dark:text-white">
+                            Mon, Feb 16
+                        </div>
+<div class="col-span-2 text-sm text-gray-500 dark:text-gray-400">
+                            11:00 AM – 11:30 AM
+                        </div>
+<div class="col-span-3 flex items-center gap-3">
+<div class="w-8 h-8 rounded-full bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 flex items-center justify-center text-xs font-bold">
+                                MR
+                            </div>
+<div>
+<div class="text-sm font-medium text-gray-900 dark:text-white">Michael Ross</div>
+<div class="text-xs text-gray-500">Returning patient</div>
+</div>
+</div>
+<div class="col-span-2 text-sm text-gray-500 dark:text-gray-400">
+                            Consultation
+                        </div>
+<div class="col-span-2">
+<span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-gray-100 text-gray-800 dark:bg-gray-700/50 dark:text-gray-300 border border-gray-200 dark:border-gray-600">
+<span class="w-1.5 h-1.5 rounded-full bg-gray-400 mr-1.5"></span>
+                                Cancelled
+                            </span>
+</div>
+<div class="col-span-1 text-right opacity-0 group-hover:opacity-100 transition-opacity">
+<button class="text-gray-400 hover:text-primary transition-colors">
+<span class="material-icons">more_vert</span>
+</button>
+</div>
+</div>
+</div>
+<div class="px-6 py-4 border-t border-gray-200 dark:border-glass-border flex items-center justify-between">
+<div class="text-sm text-gray-500 dark:text-gray-400">
+                        Showing <span class="font-medium text-gray-900 dark:text-white">1</span> to <span class="font-medium text-gray-900 dark:text-white">4</span> of <span class="font-medium text-gray-900 dark:text-white">12</span> results
+                    </div>
+<div class="flex gap-2">
+<button class="px-3 py-1 text-sm rounded border border-gray-200 dark:border-glass-border text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-glass-dark disabled:opacity-50">Previous</button>
+<button class="px-3 py-1 text-sm rounded border border-gray-200 dark:border-glass-border text-gray-500 dark:text-gray-400 hover:bg-gray-100 dark:hover:bg-glass-dark">Next</button>
+</div>
+</div>
+</div>
+</div>
+</main>
+<div class="fixed bottom-6 right-6 lg:hidden">
+<button class="w-14 h-14 rounded-full bg-primary text-white shadow-lg flex items-center justify-center">
+<span class="material-icons">add</span>
+</button>
+</div>
+
+</body></html>
