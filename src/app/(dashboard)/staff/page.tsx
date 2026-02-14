@@ -57,7 +57,6 @@ import {
 const inviteSchema = z.object({
   fullName: z.string().min(2, "Name is required"),
   email: z.string().email("Please enter a valid email"),
-  password: z.string().min(6, "Password must be at least 6 characters"),
 });
 
 type InviteFormData = z.infer<typeof inviteSchema>;
@@ -117,7 +116,7 @@ export default function StaffPage() {
     formState: { errors, isSubmitting },
   } = useForm<InviteFormData>({
     resolver: zodResolver(inviteSchema),
-    defaultValues: { fullName: "", email: "", password: "" },
+    defaultValues: { fullName: "", email: "" },
   });
 
   const removeMutation = useMutation({
@@ -136,7 +135,6 @@ export default function StaffPage() {
     const result = await inviteStaff({
       fullName: data.fullName,
       email: data.email,
-      password: data.password,
       permissions,
     });
 
@@ -145,7 +143,7 @@ export default function StaffPage() {
       return;
     }
 
-    toast.success("Staff member added successfully");
+    toast.success("Invitation sent! They'll receive an email to set their password.");
     queryClient.invalidateQueries({ queryKey: ["staff"] });
     setDialogOpen(false);
     reset();
@@ -229,18 +227,7 @@ export default function StaffPage() {
                 )}
               </div>
 
-              <div className="space-y-2">
-                <Label htmlFor="password">Password</Label>
-                <Input
-                  id="password"
-                  type="password"
-                  placeholder="Minimum 6 characters"
-                  {...register("password")}
-                />
-                {errors.password && (
-                  <p className="text-xs text-destructive">{errors.password.message}</p>
-                )}
-              </div>
+              <p className="text-xs text-muted-foreground">An invitation email will be sent. The staff member will set their own password.</p>
 
               <div className="space-y-3">
                 <Label>Permissions</Label>

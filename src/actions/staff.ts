@@ -2,11 +2,11 @@
 
 import { createClient } from "@/lib/supabase/server";
 import { createAdminClient } from "@/lib/supabase/admin";
+import { sendStaffInvitation } from "@/lib/email";
 
 export async function inviteStaff(input: {
   fullName: string;
   email: string;
-  password: string;
   permissions: {
     inbox: boolean;
     bookings: boolean;
@@ -32,21 +32,33 @@ export async function inviteStaff(input: {
     return { error: "Only workspace owners can add staff" };
   }
 
-  // Create auth user with admin client
+  // Get workspace name for the email
+  const { data: workspace } = await supabase
+    .from("workspaces")
+    .select("name")
+    .eq("id", profile.workspace_id)
+    .single();
+
+  const businessName = workspace?.name ?? "CareOps";
+  const appUrl = process.env.NEXT_PUBLIC_APP_URL || "https://careops-omega.vercel.app";
+
+  // Generate invite link (creates user + returns action link)
   const admin = createAdminClient();
-  const { data: newUser, error: createError } =
-    await admin.auth.admin.createUser({
+  const { data: linkData, error: linkError } =
+    await admin.auth.admin.generateLink({
+      type: "invite",
       email: input.email,
-      password: input.password,
-      email_confirm: true,
-      user_metadata: { full_name: input.fullName },
+      options: {
+        data: { full_name: input.fullName },
+        redirectTo: `${appUrl}/auth/callback?next=/reset-password`,
+      },
     });
 
-  if (createError) {
-    if (createError.message.includes("already been registered")) {
+  if (linkError) {
+    if (linkError.message.includes("already been registered")) {
       return { error: "A user with this email already exists" };
     }
-    return { error: createError.message };
+    return { error: linkError.message };
   }
 
   // Update the auto-created profile with workspace + permissions
@@ -58,11 +70,20 @@ export async function inviteStaff(input: {
       role: "staff",
       permissions: input.permissions,
     })
-    .eq("id", newUser.user.id);
+    .eq("id", linkData.user.id);
 
   if (profileError) {
     return { error: profileError.message };
   }
+
+  // Send branded invitation email with the invite link
+  const inviteLink = linkData.properties.action_link;
+  sendStaffInvitation({
+    to: input.email,
+    staffName: input.fullName,
+    businessName,
+    inviteLink,
+  }).catch(() => {});
 
   return { success: true };
 }

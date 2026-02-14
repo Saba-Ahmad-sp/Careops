@@ -343,3 +343,59 @@ export async function sendInboxReply(data: {
     emailLayout(data.businessName, content)
   );
 }
+
+export async function sendStaffInvitation(data: {
+  to: string;
+  staffName: string;
+  businessName: string;
+  inviteLink: string;
+}) {
+  const content = `
+    <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+      <tr>
+        <td style="text-align: center; padding-bottom: 8px;">
+          <div style="display: inline-block; background-color: #dbeafe; border-radius: 50%; width: 48px; height: 48px; line-height: 48px; text-align: center; font-size: 24px;">&#128100;</div>
+        </td>
+      </tr>
+      <tr>
+        <td style="text-align: center; padding-bottom: 24px;">
+          <h1 style="margin: 0 0 4px 0; font-size: 22px; font-weight: 700; color: #18181b;">You're Invited!</h1>
+          <p style="margin: 0; font-size: 14px; color: #71717a;">Join ${data.businessName} on CareOps</p>
+        </td>
+      </tr>
+    </table>
+
+    <p style="margin: 0 0 20px 0; font-size: 15px; color: #3f3f46; line-height: 1.6;">
+      Hi <strong>${data.staffName}</strong>, you've been invited to join <strong>${data.businessName}</strong> as a staff member on CareOps.
+    </p>
+
+    <p style="margin: 0 0 24px 0; font-size: 14px; color: #3f3f46; line-height: 1.5;">
+      Click the button below to accept the invitation and set your password:
+    </p>
+
+    <table role="presentation" cellpadding="0" cellspacing="0" width="100%" style="margin-bottom: 24px;">
+      <tr>
+        <td align="center">
+          <table role="presentation" cellpadding="0" cellspacing="0">
+            <tr>
+              <td style="background-color: #18181b; border-radius: 8px; text-align: center;">
+                <a href="${data.inviteLink}" style="display: inline-block; padding: 14px 32px; color: #ffffff; font-size: 14px; font-weight: 600; text-decoration: none; letter-spacing: -0.01em;">Accept Invitation &amp; Set Password &rarr;</a>
+              </td>
+            </tr>
+          </table>
+        </td>
+      </tr>
+    </table>
+
+    <p style="margin: 0; font-size: 13px; color: #a1a1aa; line-height: 1.5;">
+      If you didn't expect this invitation, you can safely ignore this email.
+    </p>
+  `;
+
+  return sendEmail(
+    data.businessName,
+    data.to,
+    `You're invited to join ${data.businessName} on CareOps`,
+    emailLayout(data.businessName, content)
+  );
+}

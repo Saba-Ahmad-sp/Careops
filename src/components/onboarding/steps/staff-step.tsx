@@ -14,7 +14,6 @@ import { ArrowLeft, Loader2, Plus, Trash2, UserPlus } from "lucide-react";
 interface StaffMember {
   email: string;
   full_name: string;
-  password: string;
   permissions: {
     inbox: boolean;
     bookings: boolean;
@@ -34,18 +33,15 @@ export function StaffStep({ onNext, onBack }: StaffStepProps) {
   const [newStaff, setNewStaff] = useState<StaffMember>({
     email: "",
     full_name: "",
-    password: "",
     permissions: { inbox: true, bookings: true, forms: true, inventory: false },
   });
-  const [errors, setErrors] = useState<{ name?: string; email?: string; password?: string }>({});
+  const [errors, setErrors] = useState<{ name?: string; email?: string }>({});
 
   function addStaff() {
     const newErrors: typeof errors = {};
     if (!newStaff.full_name.trim()) newErrors.name = "Name is required";
     if (!newStaff.email.trim()) newErrors.email = "Email is required";
     else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(newStaff.email)) newErrors.email = "Invalid email";
-    if (!newStaff.password.trim()) newErrors.password = "Password is required";
-    else if (newStaff.password.length < 6) newErrors.password = "Minimum 6 characters";
 
     if (Object.keys(newErrors).length > 0) {
       setErrors(newErrors);
@@ -61,7 +57,6 @@ export function StaffStep({ onNext, onBack }: StaffStepProps) {
     setNewStaff({
       email: "",
       full_name: "",
-      password: "",
       permissions: { inbox: true, bookings: true, forms: true, inventory: false },
     });
     setErrors({});
@@ -75,12 +70,11 @@ export function StaffStep({ onNext, onBack }: StaffStepProps) {
   async function handleNext() {
     setSaving(true);
 
-    // Actually create staff accounts
+    // Actually create staff accounts and send invitation emails
     for (const member of staff) {
       const result = await inviteStaff({
         fullName: member.full_name,
         email: member.email,
-        password: member.password,
         permissions: member.permissions,
       });
 
@@ -99,7 +93,7 @@ export function StaffStep({ onNext, onBack }: StaffStepProps) {
     }
 
     if (staff.length > 0) {
-      toast.success(`${staff.length} staff member(s) invited successfully`);
+      toast.success(`${staff.length} invitation(s) sent! They'll receive an email to set their password.`);
     }
     setSaving(false);
     onNext();
@@ -109,8 +103,8 @@ export function StaffStep({ onNext, onBack }: StaffStepProps) {
     <Card>
       <CardContent className="space-y-4 pt-6">
         <p className="text-sm text-muted-foreground">
-          Invite staff members to help manage your business. Staff can handle
-          communication, bookings, and forms but cannot change system settings.
+          Invite staff members to help manage your business. They&apos;ll receive
+          an email with a link to set their password and join your workspace.
           You can skip this and invite staff later.
         </p>
 
@@ -150,21 +144,7 @@ export function StaffStep({ onNext, onBack }: StaffStepProps) {
               )}
             </div>
           </div>
-          <div className="space-y-1">
-            <Input
-              type="password"
-              placeholder="Password (min 6 characters)"
-              value={newStaff.password}
-              onChange={(e) => {
-                setNewStaff((prev) => ({ ...prev, password: e.target.value }));
-                if (errors.password) setErrors((prev) => ({ ...prev, password: undefined }));
-              }}
-              className={errors.password ? "border-destructive" : ""}
-            />
-            {errors.password && (
-              <p className="text-xs text-destructive">{errors.password}</p>
-            )}
-          </div>
+          <p className="text-xs text-muted-foreground">An invitation email will be sent. They&apos;ll set their own password.</p>
           <div className="flex flex-wrap gap-4">
             {(
               Object.keys(newStaff.permissions) as Array<
