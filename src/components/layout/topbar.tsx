@@ -165,8 +165,8 @@ export function Topbar() {
           </div>
         </div>
 
-        {/* Center search bar — absolutely positioned so it stays centered */}
-        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md px-4 hidden sm:block pointer-events-none">
+        {/* Center search bar — only visible on large screens */}
+        <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-full max-w-md px-4 hidden lg:block pointer-events-none">
           <div className="relative pointer-events-auto">
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 size-4 text-gray-500" />
             <input
@@ -182,11 +182,11 @@ export function Topbar() {
 
         {/* Right side actions */}
         <div className="flex items-center gap-2 ml-auto">
-          {/* Mobile search icon */}
+          {/* Search icon for mobile & tablet */}
           <Button
             variant="ghost"
             size="icon"
-            className="sm:hidden text-gray-400 hover:text-white"
+            className="lg:hidden text-gray-400 hover:text-white"
             onClick={() => setSearchOpen(true)}
           >
             <Search className="size-4" />
@@ -217,9 +217,9 @@ export function Topbar() {
         </div>
       </header>
 
-      {/* Mobile search modal */}
+      {/* Mobile & tablet search modal */}
       {searchOpen && (
-        <div className="fixed inset-0 z-50 sm:hidden">
+        <div className="fixed inset-0 z-50 lg:hidden">
           {/* Backdrop */}
           <div
             className="absolute inset-0 bg-black/80 backdrop-blur-sm"
@@ -298,7 +298,7 @@ export function Topbar() {
 
       {/* Desktop search dropdown */}
       {searchOpen && searchQuery.trim() && (
-        <div className="hidden sm:block fixed z-50" style={{ left: "50%", top: "60px", transform: "translateX(-50%)", width: "100%", maxWidth: "448px" }}>
+        <div className="hidden lg:block fixed z-50" style={{ left: "50%", top: "60px", transform: "translateX(-50%)", width: "100%", maxWidth: "448px" }}>
           <div
             className="fixed inset-0 z-[-1]"
             onClick={() => setSearchOpen(false)}

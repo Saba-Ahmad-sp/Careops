@@ -1,16 +1,18 @@
 "use client";
 
-import { useState } from "react";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useState, useEffect, useCallback } from "react";
 import { useForm } from "react-hook-form";
 import { z } from "zod";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
-import { useSupabase } from "@/hooks/use-supabase";
 import { useUser } from "@/hooks/use-user";
-import { staffQueries } from "@/lib/queries/staff";
-import { inviteStaff, removeStaff, updateStaffPermissions } from "@/actions/staff";
-import type { Profile } from "@/types";
+import {
+  inviteStaff,
+  removeStaff,
+  updateStaffPermissions,
+  resendStaffInvite,
+  getStaffWithStatus,
+} from "@/actions/staff";
 import { Card, CardContent } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -52,6 +54,9 @@ import {
   Trash2,
   Loader2,
   Pencil,
+  Mail,
+  CheckCircle2,
+  Clock,
 } from "lucide-react";
 
 const inviteSchema = z.object({
@@ -61,6 +66,22 @@ const inviteSchema = z.object({
 
 type InviteFormData = z.infer<typeof inviteSchema>;
 
+interface StaffMember {
+  id: string;
+  workspace_id: string | null;
+  full_name: string | null;
+  role: "owner" | "staff";
+  permissions: {
+    inbox: boolean;
+    bookings: boolean;
+    forms: boolean;
+    inventory: boolean;
+  };
+  created_at: string;
+  email: string | null;
+  invite_status: "active" | "pending";
+}
+
 function formatDate(dateStr: string) {
   return new Date(dateStr).toLocaleDateString("en-US", {
     month: "short",
@@ -69,7 +90,7 @@ function formatDate(dateStr: string) {
   });
 }
 
-function roleBadge(role: Profile["role"]) {
+function roleBadge(role: "owner" | "staff") {
   if (role === "owner") {
     return (
       <Badge className="bg-amber-500/20 text-amber-400 border border-amber-500/30">
@@ -86,13 +107,28 @@ function roleBadge(role: Profile["role"]) {
   );
 }
 
+function statusBadge(status: "active" | "pending") {
+  if (status === "active") {
+    return (
+      <Badge className="bg-green-500/20 text-green-400 border border-green-500/30">
+        <CheckCircle2 className="mr-1 size-3" />
+        Active
+      </Badge>
+    );
+  }
+  return (
+    <Badge className="bg-yellow-500/20 text-yellow-400 border border-yellow-500/30">
+      <Clock className="mr-1 size-3" />
+      Pending
+    </Badge>
+  );
+}
+
 export default function StaffPage() {
-  const supabase = useSupabase();
   const { user } = useUser();
-  const queryClient = useQueryClient();
   const [dialogOpen, setDialogOpen] = useState(false);
   const [editDialogOpen, setEditDialogOpen] = useState(false);
-  const [editingMember, setEditingMember] = useState<Profile | null>(null);
+  const [editingMember, setEditingMember] = useState<StaffMember | null>(null);
   const [editPermissions, setEditPermissions] = useState({
     inbox: true,
     bookings: true,
@@ -106,8 +142,23 @@ export default function StaffPage() {
     inventory: true,
   });
 
-  const { data: staff, isLoading } = useQuery(staffQueries.all(supabase));
-  const staffList = (staff ?? []) as Profile[];
+  const [staffList, setStaffList] = useState<StaffMember[]>([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [removingId, setRemovingId] = useState<string | null>(null);
+  const [resendingId, setResendingId] = useState<string | null>(null);
+  const [savingPermissions, setSavingPermissions] = useState(false);
+
+  const fetchStaff = useCallback(async () => {
+    const result = await getStaffWithStatus();
+    if (!result.error) {
+      setStaffList(result.staff as StaffMember[]);
+    }
+    setIsLoading(false);
+  }, []);
+
+  useEffect(() => {
+    fetchStaff();
+  }, [fetchStaff]);
 
   const {
     register,
@@ -117,18 +168,6 @@ export default function StaffPage() {
   } = useForm<InviteFormData>({
     resolver: zodResolver(inviteSchema),
     defaultValues: { fullName: "", email: "" },
-  });
-
-  const removeMutation = useMutation({
-    mutationFn: (staffId: string) => removeStaff(staffId),
-    onSuccess: (result) => {
-      if (result.error) {
-        toast.error(result.error);
-        return;
-      }
-      toast.success("Staff member removed");
-      queryClient.invalidateQueries({ queryKey: ["staff"] });
-    },
   });
 
   async function onInvite(data: InviteFormData) {
@@ -144,31 +183,51 @@ export default function StaffPage() {
     }
 
     toast.success("Invitation sent! They'll receive an email to set their password.");
-    queryClient.invalidateQueries({ queryKey: ["staff"] });
     setDialogOpen(false);
     reset();
     setPermissions({ inbox: true, bookings: true, forms: true, inventory: true });
+    fetchStaff();
   }
 
-  const editMutation = useMutation({
-    mutationFn: async () => {
-      if (!editingMember) throw new Error("No member");
-      const result = await updateStaffPermissions(editingMember.id, editPermissions);
-      if ("error" in result && result.error) throw new Error(result.error);
-      return result;
-    },
-    onSuccess: () => {
+  async function handleRemove(memberId: string) {
+    setRemovingId(memberId);
+    const result = await removeStaff(memberId);
+    if (result.error) {
+      toast.error(result.error);
+    } else {
+      toast.success("Staff member removed");
+      fetchStaff();
+    }
+    setRemovingId(null);
+  }
+
+  async function handleResend(memberId: string) {
+    setResendingId(memberId);
+    const result = await resendStaffInvite(memberId);
+    if (result.error) {
+      toast.error(result.error);
+    } else {
+      toast.success("Invitation email resent!");
+    }
+    setResendingId(null);
+  }
+
+  async function handleSavePermissions() {
+    if (!editingMember) return;
+    setSavingPermissions(true);
+    const result = await updateStaffPermissions(editingMember.id, editPermissions);
+    if ("error" in result && result.error) {
+      toast.error(result.error);
+    } else {
       toast.success("Permissions updated");
-      queryClient.invalidateQueries({ queryKey: ["staff"] });
       setEditDialogOpen(false);
       setEditingMember(null);
-    },
-    onError: () => {
-      toast.error("Failed to update permissions");
-    },
-  });
+      fetchStaff();
+    }
+    setSavingPermissions(false);
+  }
 
-  function openEditDialog(member: Profile) {
+  function openEditDialog(member: StaffMember) {
     setEditingMember(member);
     setEditPermissions({
       inbox: member.permissions?.inbox ?? false,
@@ -278,23 +337,23 @@ export default function StaffPage() {
           </div>
           <div className="glass-card backdrop-blur-xl p-5 space-y-2">
             <div className="flex items-center gap-2">
-              <ShieldCheck className="size-4 text-amber-400" />
-              <p className="text-sm text-gray-400">Owners</p>
+              <CheckCircle2 className="size-4 text-green-400" />
+              <p className="text-sm text-gray-400">Active</p>
             </div>
             <p className="text-3xl font-bold text-white">
-              {staffList.filter((m) => m.role === "owner").length}
+              {staffList.filter((m) => m.invite_status === "active").length}
             </p>
-            <p className="text-xs text-gray-500">Full access</p>
+            <p className="text-xs text-green-400">Accepted invite</p>
           </div>
           <div className="glass-card backdrop-blur-xl p-5 space-y-2">
             <div className="flex items-center gap-2">
-              <Shield className="size-4 text-teal" />
-              <p className="text-sm text-gray-400">Staff Members</p>
+              <Clock className="size-4 text-yellow-400" />
+              <p className="text-sm text-gray-400">Pending</p>
             </div>
             <p className="text-3xl font-bold text-white">
-              {staffList.filter((m) => m.role === "staff").length}
+              {staffList.filter((m) => m.invite_status === "pending").length}
             </p>
-            <p className="text-xs text-teal">Active</p>
+            <p className="text-xs text-yellow-400">Awaiting response</p>
           </div>
         </div>
       )}
@@ -340,10 +399,12 @@ export default function StaffPage() {
               <TableHeader>
                 <TableRow>
                   <TableHead>Name</TableHead>
+                  <TableHead>Email</TableHead>
                   <TableHead>Role</TableHead>
+                  <TableHead>Status</TableHead>
                   <TableHead>Permissions</TableHead>
                   <TableHead>Joined</TableHead>
-                  <TableHead className="w-[80px]" />
+                  <TableHead className="w-[120px]" />
                 </TableRow>
               </TableHeader>
               <TableBody>
@@ -352,7 +413,11 @@ export default function StaffPage() {
                     <TableCell className="font-medium">
                       {member.full_name ?? "Unnamed"}
                     </TableCell>
+                    <TableCell className="text-muted-foreground text-sm">
+                      {member.email ?? "—"}
+                    </TableCell>
                     <TableCell>{roleBadge(member.role)}</TableCell>
+                    <TableCell>{statusBadge(member.invite_status)}</TableCell>
                     <TableCell>
                       {member.role === "owner" ? (
                         <span className="text-sm text-muted-foreground">
@@ -389,49 +454,65 @@ export default function StaffPage() {
                     <TableCell>
                       {member.role !== "owner" && member.id !== user?.id && (
                         <div className="flex items-center gap-1">
-                        <Button
-                          variant="ghost"
-                          size="icon"
-                          className="text-muted-foreground hover:text-teal size-8"
-                          onClick={() => openEditDialog(member)}
-                        >
-                          <Pencil className="size-4" />
-                        </Button>
-                        <AlertDialog>
-                          <AlertDialogTrigger asChild>
+                          {member.invite_status === "pending" && (
                             <Button
                               variant="ghost"
                               size="icon"
-                              className="text-muted-foreground hover:text-destructive"
+                              className="text-muted-foreground hover:text-yellow-400 size-8"
+                              onClick={() => handleResend(member.id)}
+                              disabled={resendingId === member.id}
+                              title="Resend invitation email"
                             >
-                              <Trash2 className="size-4" />
+                              {resendingId === member.id ? (
+                                <Loader2 className="size-4 animate-spin" />
+                              ) : (
+                                <Mail className="size-4" />
+                              )}
                             </Button>
-                          </AlertDialogTrigger>
-                          <AlertDialogContent>
-                            <AlertDialogHeader>
-                              <AlertDialogTitle>Remove staff member?</AlertDialogTitle>
-                              <AlertDialogDescription>
-                                This will remove {member.full_name ?? "this member"} from
-                                your workspace and delete their account. This action
-                                cannot be undone.
-                              </AlertDialogDescription>
-                            </AlertDialogHeader>
-                            <AlertDialogFooter>
-                              <AlertDialogCancel>Cancel</AlertDialogCancel>
-                              <AlertDialogAction
-                                onClick={() => removeMutation.mutate(member.id)}
-                                className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                          )}
+                          <Button
+                            variant="ghost"
+                            size="icon"
+                            className="text-muted-foreground hover:text-teal size-8"
+                            onClick={() => openEditDialog(member)}
+                          >
+                            <Pencil className="size-4" />
+                          </Button>
+                          <AlertDialog>
+                            <AlertDialogTrigger asChild>
+                              <Button
+                                variant="ghost"
+                                size="icon"
+                                className="text-muted-foreground hover:text-destructive size-8"
                               >
-                                {removeMutation.isPending ? (
-                                  <Loader2 className="mr-2 size-4 animate-spin" />
-                                ) : (
-                                  <Trash2 className="mr-2 size-4" />
-                                )}
-                                Remove
-                              </AlertDialogAction>
-                            </AlertDialogFooter>
-                          </AlertDialogContent>
-                        </AlertDialog>
+                                <Trash2 className="size-4" />
+                              </Button>
+                            </AlertDialogTrigger>
+                            <AlertDialogContent>
+                              <AlertDialogHeader>
+                                <AlertDialogTitle>Remove staff member?</AlertDialogTitle>
+                                <AlertDialogDescription>
+                                  This will permanently remove {member.full_name ?? "this member"} from
+                                  your workspace and delete their account. This action
+                                  cannot be undone. You can re-invite them later.
+                                </AlertDialogDescription>
+                              </AlertDialogHeader>
+                              <AlertDialogFooter>
+                                <AlertDialogCancel>Cancel</AlertDialogCancel>
+                                <AlertDialogAction
+                                  onClick={() => handleRemove(member.id)}
+                                  className="bg-destructive text-destructive-foreground hover:bg-destructive/90"
+                                >
+                                  {removingId === member.id ? (
+                                    <Loader2 className="mr-2 size-4 animate-spin" />
+                                  ) : (
+                                    <Trash2 className="mr-2 size-4" />
+                                  )}
+                                  Remove
+                                </AlertDialogAction>
+                              </AlertDialogFooter>
+                            </AlertDialogContent>
+                          </AlertDialog>
                         </div>
                       )}
                     </TableCell>
@@ -481,10 +562,10 @@ export default function StaffPage() {
             </div>
             <Button
               className="w-full bg-teal text-black hover:bg-teal-dark"
-              onClick={() => editMutation.mutate()}
-              disabled={editMutation.isPending}
+              onClick={handleSavePermissions}
+              disabled={savingPermissions}
             >
-              {editMutation.isPending && (
+              {savingPermissions && (
                 <Loader2 className="mr-2 size-4 animate-spin" />
               )}
               Save Permissions

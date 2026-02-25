@@ -1,0 +1,402 @@
+================================================================================
+                        CAREOPS - DEMO VIDEO SCRIPT & GUIDE
+              Unified Operations Platform for Service Businesses
+================================================================================
+
+DEPLOYMENT LINK: https://careops-omega.vercel.app
+
+--------------------------------------------------------------------------------
+ABOUT THE DEVELOPER
+--------------------------------------------------------------------------------
+
+Hi, I'm Saba Ahmad, a Software Developer currently working at Commplug
+Innovations. I built CareOps during this hackathon while managing my regular
+office hours (10 AM to 7 PM, 6 days a week). The entire project was designed
+and developed within the limited time I had outside of work. If I had one more
+day (Sunday), I would have polished it even further with additional features
+like SMS integration and analytics dashboards.
+
+DESIGN PROCESS:
+I used Google Stitch to explore multiple design templates and layout options.
+After reviewing several premium healthcare/SaaS dashboard designs, I settled on
+a glassmorphism dark theme that looks modern and professional. The final
+implementation was built entirely with Claude Code using the latest tech stack.
+
+--------------------------------------------------------------------------------
+TECH STACK & WHY EACH CHOICE
+--------------------------------------------------------------------------------
+
+Frontend:
+  - Next.js 16.1.6 (Latest) ........... App Router, server actions, proxy
+                                          middleware, RSC — the most modern
+                                          React framework available
+  - React 19.2.3 (Latest) ............. Concurrent features, improved
+                                          performance, server components
+  - TypeScript 5 ...................... Full type safety across entire codebase
+  - Tailwind CSS 4 (Latest) .......... Utility-first styling with custom
+                                          glassmorphism theme
+  - shadcn/ui + Radix UI ............. Accessible, customizable component
+                                          library (dialogs, selects, tables, etc.)
+  - Lucide React ..................... Clean, consistent icon set
+
+State & Data:
+  - TanStack React Query 5 ........... Server state management with auto
+                                          caching, refetching, real-time
+                                          invalidation
+  - React Hook Form + Zod 4 .......... Type-safe form validation with
+                                          excellent performance
+  - Supabase Realtime ................ Live subscriptions for instant UI
+                                          updates when data changes
+
+Backend:
+  - Supabase (PostgreSQL + Auth + RLS)  Full backend-as-a-service with
+                                          row-level security, auth, and
+                                          real-time subscriptions
+  - Next.js Server Actions ........... Direct server-side mutations without
+                                          API boilerplate
+  - Next.js API Routes ............... Cron jobs (alerts, reminders) and
+                                          calendar .ics generation
+
+Integrations:
+  1. Email (Nodemailer + Gmail SMTP) .. Booking confirmations, form reminders,
+                                          welcome messages, inbox replies — all
+                                          with branded HTML email templates
+  2. Calendar (.ics / iCalendar) ...... "Add to Calendar" button on booking
+                                          confirmation + email link — generates
+                                          standard .ics files
+
+Deployment:
+  - Vercel ........................... Production hosting with edge network,
+                                          daily cron jobs for alerts & reminders
+
+Design:
+  - Google Stitch .................... Used for exploring and selecting design
+                                          templates
+  - Glassmorphism dark theme ......... Premium look with glass-card effects,
+                                          backdrop blur, and subtle borders
+
+--------------------------------------------------------------------------------
+DEMO VIDEO SCRIPT (3-5 MINUTES)
+--------------------------------------------------------------------------------
+
+Use this as your voiceover guide while screen recording.
+
+========================================
+[0:00 - 0:20] INTRO
+========================================
+
+"Hi, I'm Saba Ahmad. I'm going to walk you through CareOps — a unified
+operations platform I built for service businesses like clinics, salons, and
+wellness centers. It handles everything from onboarding to bookings, leads,
+forms, inbox, inventory, and staff — all in one place."
+
+SHOW: Landing page at https://careops-omega.vercel.app
+- Scroll down briefly to show the 6 feature cards
+- Click "Get Started"
+
+========================================
+[0:20 - 1:20] ONBOARDING FLOW (Steps 1-8)
+========================================
+
+"When a new business signs up, they go through an 8-step guided onboarding
+wizard. This is the core setup flow."
+
+SHOW: Sign up with a new account, then walk through each step:
+
+Step 1 - Create Workspace:
+  "First, they set up their business — name, slug for their public URL,
+   address, phone, and timezone."
+
+Step 2 - Connect Email:
+  "Next, they verify their communication channel. Email is pre-connected
+   via SMTP."
+
+Step 3 - Contact Form:
+  "A public contact form is auto-generated. Anyone visiting the link can
+   submit inquiries, which creates a lead and starts a conversation."
+
+Step 4 - Set Up Bookings:
+  "They define their services — for example, 'Consultation 30 min' or
+   'Deep Tissue Massage 60 min'. Then they set their weekly availability
+   — which days, start and end times."
+
+Step 5 - Set Up Forms:
+  "They create intake forms that auto-send to clients after booking.
+   Fields are fully customizable — text, email, phone, textarea, checkbox,
+   dropdown."
+
+Step 6 - Inventory:
+  "They add supplies they want to track — like gloves, syringes, massage
+   oil. Each has a quantity and low-stock threshold for alerts."
+
+Step 7 - Add Staff:
+  "They invite team members by email. Each staff member gets specific
+   permissions — inbox, bookings, forms, inventory."
+
+Step 8 - Activate:
+  "Final step — review everything, then go live. The dashboard activates."
+
+========================================
+[1:20 - 1:50] DASHBOARD
+========================================
+
+"The dashboard gives a real-time overview of the entire business."
+
+SHOW: Dashboard page
+- Point out the 4 stat cards: Today's Bookings, New Leads, Pending Forms,
+  Open Conversations
+- Point out the secondary row: Completed bookings, No-Shows, Low Stock Items
+- Show Today's Bookings list with status badges
+- Show Recent Leads
+- Show Alerts section (overdue forms, low stock, missed messages,
+  unconfirmed bookings)
+- Show Pending Forms section
+
+"Everything updates in real-time. Stats refresh every 60 seconds, alerts
+every 30 seconds. No manual refresh needed."
+
+========================================
+[1:50 - 2:20] BOOKING FLOW (Public Page)
+========================================
+
+"Let me show the client-facing booking page."
+
+SHOW: Go to Settings > copy the Booking Page link > open in new tab
+- Select a service
+- Pick a date
+- Choose a time slot
+- Fill in contact details
+- Click Confirm Booking
+- Show the success screen with "Add to Calendar" button
+
+"When a booking is confirmed, the client gets a branded confirmation email
+with all the details and an 'Add to Calendar' link. If there's an intake
+form, it's automatically sent as well."
+
+========================================
+[2:20 - 2:50] INBOX
+========================================
+
+"The inbox is where all customer communication lives."
+
+SHOW: Inbox page
+- Show conversation list on the left
+- Click a conversation to see messages
+- Show the system message (booking confirmation)
+- Type a reply and send it
+
+"When staff replies here, the client receives it as a branded email. When
+the client responds, it shows up back in the inbox. The contact form also
+creates conversations automatically."
+
+========================================
+[2:50 - 3:10] FORMS & AUTOMATION
+========================================
+
+"Forms are a key automation feature."
+
+SHOW: Forms page
+- Show the Templates tab (intake forms, custom forms)
+- Show the edit button (pencil icon) to modify a form template
+- Switch to Submissions tab
+- Show pending/overdue/completed statuses
+
+"After a booking, intake forms are auto-sent to the client. If not completed
+before the appointment, the system marks them overdue and sends a reminder
+email. Business owners can also create custom form types and share them via
+unique links from the Settings page."
+
+========================================
+[3:10 - 3:30] STAFF ROLES & PERMISSIONS
+========================================
+
+"Staff management with role-based permissions."
+
+SHOW: Staff page
+- Show the staff list with roles (Owner vs Staff)
+- Click the permissions icon on a staff member
+- Show the permission toggles: Inbox, Bookings, Forms, Inventory
+
+"The owner has full access. Staff members can be restricted — for example,
+a receptionist might only see Inbox and Bookings, while an inventory manager
+only sees Inventory. The sidebar navigation adapts based on permissions."
+
+========================================
+[3:30 - 3:50] INVENTORY
+========================================
+
+"Basic inventory tracking with low-stock alerts."
+
+SHOW: Inventory page
+- Show item list with quantities and thresholds
+- Show the low-stock badge on items below threshold
+- Add a new item or update quantity
+
+"When stock drops below the threshold, alerts appear on the dashboard and
+the cron job generates automated alerts daily."
+
+========================================
+[3:50 - 4:20] AUTOMATIONS & ALERTS
+========================================
+
+"Let me highlight the automations running behind the scenes."
+
+SHOW: Dashboard alerts section, then briefly show Settings page
+
+Automations running:
+  1. Booking confirmation email — sent instantly on booking
+  2. Welcome email — sent when a contact submits the contact form
+  3. Intake form auto-send — attached to booking confirmation email
+  4. Form reminder email — sent 24 hours before due date
+  5. Calendar .ics generation — attached to confirmation email and
+     available on success page
+  6. Daily alert cron — detects overdue forms, low stock, unconfirmed
+     bookings, missed messages
+  7. Daily reminder cron — sends booking and form reminders
+
+"These automations reduce manual work. The business owner doesn't need to
+remember to send reminders or check stock — the system handles it."
+
+========================================
+[4:20 - 4:40] CONTACTS & SETTINGS
+========================================
+
+SHOW: Contacts page briefly (lead list, sources, tags)
+SHOW: Settings page (workspace info, timezone dropdown, shareable links)
+
+"Every contact is tracked with their source — booking, contact form, or
+manual entry. The settings page has all shareable links: booking page,
+contact form, and any custom form templates."
+
+========================================
+[4:40 - 5:00] WRAP-UP
+========================================
+
+"To summarize — CareOps is a full-stack SaaS platform with:
+- 8-step guided onboarding
+- Real-time dashboard with live alerts
+- Public booking pages with calendar integration
+- Unified inbox with email communication
+- Automated forms with reminders
+- Staff roles and permissions
+- Inventory tracking with low-stock alerts
+- 7 automated workflows running behind the scenes
+
+Built with Next.js 16, React 19, Supabase, TypeScript, and Tailwind CSS 4
+— all the latest versions. Designed using Google Stitch templates and
+developed with Claude Code.
+
+Thank you for watching!"
+
+--------------------------------------------------------------------------------
+PAGE-BY-PAGE FEATURE REFERENCE
+--------------------------------------------------------------------------------
+
+1. LANDING PAGE (/)
+   - Hero section with value proposition
+   - 6 feature cards: Bookings, Inbox, Forms, Leads, Inventory, Dashboard
+   - Sign In / Get Started buttons
+
+2. SIGN UP (/signup)
+   - Full name, email, password
+   - Creates Supabase auth user + profile
+   - Redirects to onboarding
+
+3. LOGIN (/login)
+   - Email + password login
+   - "Forgot password?" flow — enter email, receive reset link
+   - Redirects to dashboard
+
+4. RESET PASSWORD (/reset-password)
+   - New password + confirm password
+   - Updates via Supabase auth
+
+5. ONBOARDING (/onboarding)
+   - 8-step wizard with progress stepper
+   - Each step saves to database independently
+   - Can navigate back to previous steps
+   - Step 8 activates workspace and redirects to dashboard
+
+6. DASHBOARD (/dashboard)
+   - Greeting with time-of-day awareness
+   - 4 primary stat cards (bookings, leads, forms, conversations)
+   - 3 secondary stats (completed, no-shows, low stock)
+   - Today's Bookings list with status badges
+   - Recent Leads list
+   - Appointments table
+   - Alerts panel (linked, clickable)
+   - Pending Forms panel
+   - Auto-refreshes: stats every 60s, alerts every 30s
+
+7. BOOKINGS (/bookings)
+   - Table of all bookings with status, date, time, contact, service
+   - Status management: confirm, complete, mark no-show, cancel
+   - Filter and search
+
+8. CONTACTS (/contacts)
+   - Full CRM contact list
+   - Source tracking (booking, contact form, manual)
+   - Add/edit contacts
+   - View contact details
+
+9. INBOX (/inbox)
+   - Split view: conversation list + message thread
+   - Real-time message updates
+   - Staff can reply — sends branded email to client
+   - System messages for bookings
+   - Open/close conversation status
+
+10. FORMS (/forms)
+    - Templates tab: create, edit (pencil icon), delete form templates
+    - Custom form types beyond contact/intake
+    - Field types: text, email, phone, textarea, checkbox, select
+    - Submissions tab: view all submissions with status
+    - Shareable form links (via Settings page)
+
+11. INVENTORY (/inventory)
+    - Add/edit/delete inventory items
+    - Quantity and low-stock threshold tracking
+    - Visual low-stock indicators
+    - Dashboard alerts for low stock
+
+12. STAFF (/staff)
+    - Invite staff by email
+    - Role: Owner (full access) vs Staff (limited)
+    - Permission toggles: Inbox, Bookings, Forms, Inventory
+    - Sidebar adapts to permissions
+
+13. SETTINGS (/settings)
+    - Edit workspace name, address, phone
+    - Timezone dropdown (47 timezones, grouped by region)
+    - Business hours configuration
+    - Shareable links: Booking page, Contact form, Form templates
+    - Copy-to-clipboard buttons
+
+14. PUBLIC BOOKING PAGE (/book/[slug])
+    - Select service → pick date → choose time → enter details → confirm
+    - Success screen with "Add to Calendar" (.ics download)
+    - Auto-sends confirmation email with calendar link
+
+15. PUBLIC CONTACT FORM (/contact/[slug])
+    - Name, email, phone, message
+    - Creates contact + conversation + sends welcome email
+
+16. PUBLIC FORM FILL (/form/fill/[templateId])
+    - Dynamic form based on template fields
+    - Contact info collection
+    - Submits and shows success screen
+
+--------------------------------------------------------------------------------
+AUTOMATION FLOWS
+--------------------------------------------------------------------------------
+
+1. New Booking → Confirmation email → Auto-send intake form → Calendar .ics
+2. Contact Form Submission → Welcome email → New conversation in inbox
+3. Daily 7 AM → Check upcoming bookings → Send reminder emails
+4. Daily 7 AM → Check forms due in 24h → Send form reminder emails
+5. Daily 8 AM → Scan for overdue forms, low stock, missed messages,
+                 unconfirmed bookings → Generate dashboard alerts
+6. Inbox Reply → Branded email sent to client
+7. Staff Invite → Welcome email with login link
+
+================================================================================

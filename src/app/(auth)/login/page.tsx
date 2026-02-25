@@ -7,7 +7,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { toast } from "sonner";
 import { loginSchema, type LoginFormData } from "@/lib/schemas/auth";
 import { signIn, resetPassword } from "@/actions/auth";
-import { Loader2, ArrowLeft } from "lucide-react";
+import { Loader2, ArrowLeft, Shield, User } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export default function LoginPage() {
